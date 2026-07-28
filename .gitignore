@@ -1,0 +1,45 @@
+# ── Java / Maven ──────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ── Node / Frontend ───────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+
+# ── Environment files ─────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+# Keep committed examples
+!.env.development
+!.env.production
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Build Outputs & Executables ──────────────────────────────
+dist-desktop/
+*.sqlite
+*.db
+
+# ── Test output ───────────────────────────────────────────────
+coverage/

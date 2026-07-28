@@ -1,0 +1,47 @@
+{
+  "name": "cmrl-smart-card-desktop",
+  "author": "CMRL Internship Project",
+  "version": "1.0.0",
+  "description": "CMRL Smart Card Management System Windows Desktop Application",
+  "main": "electron/main.js",
+  "scripts": {
+    "electron:dev": "cross-env NODE_ENV=development electron .",
+    "electron:build": "npm run build --prefix frontend && electron-builder build --win",
+    "electron:build:dir": "npm run build --prefix frontend && electron-builder build --dir"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.cmrl.smartcard",
+    "productName": "CMRL Smart Card Management System",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "icon": "electron/assets/icon.png",
+      "publisherName": "CMRL Internship Project",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "CMRL-Smart-Card-Management-System.exe"
+    },
+    "extraResources": [
+      {
+        "from": "backend/target/smart-card-management-1.0.0-SNAPSHOT.jar",
+        "to": "backend.jar"
+      }
+    ],
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*"
+    ]
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}

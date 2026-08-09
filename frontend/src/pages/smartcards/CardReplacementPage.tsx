@@ -242,20 +242,20 @@ const CardReplacementPage: React.FC = () => {
   const changeDue = Math.max(0, cashReceivedVal - totalAmount);
 
   return (
-    <Box sx={{ width: '100%', minHeight: '80vh', bgcolor: '#FFFFFF', p: 3, borderRadius: 1 }}>
+    <Box sx={{ width: '100%', minHeight: '80vh', bgcolor: '#FFFFFF', p: 2, borderRadius: 1 }}>
       {/* Title */}
-      <Typography variant="h6" fontWeight={700} sx={{ color: '#333333', mb: 3 }}>
+      <Typography variant="h6" fontWeight={700} sx={{ color: '#333333', mb: 1.5 }}>
         Card Replacement
       </Typography>
 
       {error && (
-        <Alert severity="error" sx={{ mb: 3 }} onClose={() => setError(null)}>
+        <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError(null)}>
           {error}
         </Alert>
       )}
 
       {/* ── 2-COLUMN LAYOUT ── */}
-      <Box sx={{ display: 'flex', gap: 4, alignItems: 'stretch' }}>
+      <Box sx={{ display: 'flex', gap: 3, alignItems: 'stretch' }}>
 
         {/* ══ LEFT SIDEBAR ══ */}
         <Box sx={{ width: '270px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 2, p: 2, bgcolor: '#F4F6F8', borderRadius: 2, borderRight: '2px solid #CBD5E1', minHeight: '60vh' }}>
@@ -286,7 +286,7 @@ const CardReplacementPage: React.FC = () => {
             </Typography>
           </Box>
 
-          {/* Informative Rule Banner — Moved to Left Panel */}
+          {/* Informative Rule Banner */}
           {customerDetails && (
             <Box sx={{ p: 2, bgcolor: isDefective ? '#E8F5E9' : '#FFF3E0', borderRadius: 2, border: `1px solid ${isDefective ? '#A5D6A7' : '#FFB74D'}` }}>
               <Typography variant="subtitle2" color={isDefective ? '#2E7D32' : '#E65100'} fontWeight={700} gutterBottom>
@@ -299,6 +299,18 @@ const CardReplacementPage: React.FC = () => {
               </Typography>
             </Box>
           )}
+
+          {/* Reason for Block — Moved to Left Side Panel */}
+          {customerDetails && (
+            <Box sx={{ p: 2, bgcolor: '#FFEBEE', borderRadius: 2, border: '1px solid #EF9A9A' }}>
+              <Typography variant="caption" color="#B71C1C" display="block" fontWeight={700}>
+                Reason for Block
+              </Typography>
+              <Typography variant="subtitle1" fontWeight={800} color="#C62828" mt={0.5}>
+                {customerDetails.reasonForBlock}
+              </Typography>
+            </Box>
+          )}
         </Box>
 
         {/* ══ RIGHT MAIN CONTENT AREA ══ */}
@@ -306,7 +318,7 @@ const CardReplacementPage: React.FC = () => {
 
           {/* ── STEP 1: MOBILE NUMBER SEARCH ── */}
           {step === 'MOBILE_INPUT' && (
-            <Box sx={{ maxWidth: 500, pt: 4 }}>
+            <Box sx={{ maxWidth: 500, pt: 2 }}>
               <Box display="flex" alignItems="flex-start" gap={2}>
                 <Box>
                   <TextField
@@ -344,7 +356,7 @@ const CardReplacementPage: React.FC = () => {
 
           {/* ── STEP 2: CARD DETAILS SCREEN ── */}
           {step === 'CARD_DETAILS' && customerDetails && (
-            <Box sx={{ maxWidth: 700, pt: 2 }}>
+            <Box sx={{ maxWidth: 700, pt: 1 }}>
               <Grid container spacing={3}>
                 <Grid item xs={12} sm={6}>
                   <Box mb={2.5}>
@@ -370,16 +382,6 @@ const CardReplacementPage: React.FC = () => {
                     <Typography variant="caption" color="text.secondary" display="block">Card Status</Typography>
                     <Typography variant="subtitle1" fontWeight={700} color="error.main">{customerDetails.status}</Typography>
                   </Box>
-                  <Box mb={2.5}>
-                    <Typography variant="caption" color="text.secondary" display="block">Reason for Block</Typography>
-                    <Typography variant="subtitle1" fontWeight={700} color="#C62828">{customerDetails.reasonForBlock}</Typography>
-                  </Box>
-                  <Box mb={2.5}>
-                    <Typography variant="caption" color="text.secondary" display="block">Balance Transfer</Typography>
-                    <Typography variant="subtitle1" fontWeight={700} color={isDefective ? 'success.main' : 'error.main'}>
-                      {isDefective ? 'Allowed (Balance Transferred)' : 'Not Allowed (₹0.00 Transferred)'}
-                    </Typography>
-                  </Box>
                 </Grid>
               </Grid>
 
@@ -397,7 +399,7 @@ const CardReplacementPage: React.FC = () => {
 
           {/* ── STEP 3: FEE DETAIL SCREEN ── */}
           {step === 'FEE_DETAILS' && customerDetails && (
-            <Box sx={{ maxWidth: 700, pt: 2 }}>
+            <Box sx={{ maxWidth: 700, pt: 1 }}>
               <Grid container spacing={3}>
                 <Grid item xs={12} sm={6}>
                   <Box mb={2.5}>
@@ -420,23 +422,13 @@ const CardReplacementPage: React.FC = () => {
 
                 <Grid item xs={12} sm={6}>
                   <Box mb={2.5}>
-                    <Typography variant="caption" color="text.secondary" display="block">Reason for Block</Typography>
-                    <Typography variant="subtitle1" fontWeight={700} color="#C62828">{customerDetails.reasonForBlock}</Typography>
-                  </Box>
-                  <Box mb={2.5}>
                     <Typography variant="caption" color="text.secondary" display="block">Eligible</Typography>
                     <Typography variant="subtitle1" fontWeight={700} color="success.main">{customerDetails.eligible}</Typography>
                   </Box>
                   <Box mb={2.5}>
-                    <Typography variant="caption" color="text.secondary" display="block">Balance Transfer</Typography>
-                    <Typography variant="subtitle1" fontWeight={700} color={isDefective ? 'success.main' : 'error.main'}>
-                      {isDefective ? 'Allowed (Balance Transferred)' : 'Not Allowed (₹0.00)'}
-                    </Typography>
-                  </Box>
-                  <Box mb={2.5}>
                     <Typography variant="caption" color="text.secondary" display="block">Applicable Fee</Typography>
                     <Typography variant="subtitle1" fontWeight={700} color={cardFee === 0 ? 'success.main' : '#111111'}>
-                      ₹ {cardFee.toFixed(2)} {cardFee === 0 ? '(Free - Defective Card)' : ''}
+                      ₹ {cardFee.toFixed(2)}
                     </Typography>
                   </Box>
                 </Grid>

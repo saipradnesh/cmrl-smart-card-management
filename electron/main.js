@@ -13,23 +13,47 @@ let backendProcess;
 
 /**
  * Locate a working java executable.
- * Checks: JAVA_HOME env var, common Windows JDK/JRE install paths, then PATH fallback.
+ * Checks: JAVA_HOME, 'where java' command, common install paths, PATH fallback.
  */
 function findJavaExecutable() {
-  const candidates = [];
+  const { execSync } = require('child_process');
 
-  // 1. JAVA_HOME environment variable
+  // 1. JAVA_HOME environment variable — check first and return immediately if valid
   if (process.env.JAVA_HOME) {
-    candidates.push(path.join(process.env.JAVA_HOME, 'bin', 'java.exe'));
+    const javaInHome = path.join(process.env.JAVA_HOME, 'bin', 'java.exe');
+    if (fs.existsSync(javaInHome)) {
+      console.log(`[Java] Found via JAVA_HOME: ${javaInHome}`);
+      return javaInHome;
+    }
   }
 
-  // 2. Common Windows install locations (JDK 17, 21, etc.)
+  // 2. Use 'where java' to find via system PATH (works for Oracle, OpenJDK, etc.)
+  try {
+    const whereResult = execSync('where java', { timeout: 3000, windowsHide: true })
+      .toString().trim();
+    const javaFromWhere = whereResult.split('\n')[0].trim();
+    if (javaFromWhere && fs.existsSync(javaFromWhere)) {
+      console.log(`[Java] Found via PATH (where): ${javaFromWhere}`);
+      return javaFromWhere;
+    }
+  } catch (_) { /* 'where' command failed — continue */ }
+
+  // 3. Common Windows install locations — Oracle JDK, OpenJDK, Adoptium, etc.
   const programFiles = [
     process.env['ProgramFiles'] || 'C:\\Program Files',
     process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)',
   ];
-  const javaVendors = ['Java', 'Eclipse Adoptium', 'Microsoft', 'Amazon Corretto', 'BellSoft', 'SapMachine'];
+  const javaVendors = [
+    'Java',           // Oracle JDK: C:\Program Files\Java\jdk-21.x.x
+    'Eclipse Adoptium',
+    'Microsoft',
+    'Amazon Corretto',
+    'BellSoft',
+    'SapMachine',
+    'Oracle',
+  ];
 
+  const candidates = [];
   for (const pf of programFiles) {
     for (const vendor of javaVendors) {
       const vendorDir = path.join(pf, vendor);
@@ -37,7 +61,7 @@ function findJavaExecutable() {
         try {
           const entries = fs.readdirSync(vendorDir);
           for (const entry of entries) {
-            // Match jdk-21.x.x, jre-17, etc.
+            // Match jdk-21.x.x, jre-17, jdk21, etc.
             if (/^(jdk|jre)/i.test(entry)) {
               candidates.push(path.join(vendorDir, entry, 'bin', 'java.exe'));
             }
@@ -47,7 +71,7 @@ function findJavaExecutable() {
     }
   }
 
-  // 3. Find the first candidate that actually exists on disk
+  // 4. Find the first candidate that actually exists on disk
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) {
       console.log(`[Java] Found at: ${candidate}`);
@@ -55,7 +79,7 @@ function findJavaExecutable() {
     }
   }
 
-  // 4. Fall back to PATH — may still work if java is on the system PATH
+  // 5. Final fallback to PATH
   console.warn('[Java] Could not locate java.exe in common paths; falling back to PATH.');
   return 'java';
 }

@@ -89,7 +89,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ onToggleSideNav }) => {
 
   return (
     <AppBar position="fixed" elevation={0} sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#FFFFFF', borderBottom: '1px solid #E0E0E0' }}>
-      <Toolbar disableGutters sx={{ px: 2, minHeight: '64px !important', bgcolor: '#FFFFFF', justifyContent: 'space-between' }}>
+      <Toolbar disableGutters sx={{ px: 2, minHeight: '52px !important', height: 52, bgcolor: '#FFFFFF', justifyContent: 'space-between' }}>
         
         {/* Left: Menu toggle + Clickable CMRL Logo + Cards count */}
         <Box display="flex" alignItems="center" gap={2}>
